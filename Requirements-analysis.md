@@ -52,9 +52,36 @@ Between 10 and 20 software solutions could potentially integrate the component. 
 
 Furthermore, the approach might be applicable in other fields.
 
-2.	REQUIREMENTS
-2.1.	USE SCENARIOS
-Please describe step by step how and by whom the new solution will be used. Clearly describe who is doing what, in particular if different types of users can be expected. Please highlight actions that will be performed very often and distinguish main applications and optional side applications.
+# Requirements
+
+## Use scenarios
+
+_Please describe step by step how and by whom the new solution will be used. Clearly describe who is doing what, in particular if different types of users can be expected. Please highlight actions that will be performed very often and distinguish main applications and optional side applications._
+
+A user opens a file with TEM data using a software that incorporates the digital twin. The software initializes the model with the metadata and then uses the model to calculate mappings that are relevant for the interpretation of the data. The first decision is linked to the fundamental nature and dimensions of the data, distinguishing the imaging mode (TEM, STEM, holography or other specialized imaging modes) and the type of detector / data (area detector, spectral such as EDX, pixelated detector). Relevant scenarios and mappings are described in the following sections.
+
+### Pixelated STEM
+
+* Mapping between scan coordinate (navigation dimension) in the data and scan position (and/or orientation) in the sample coordinate system
+  * Very common is rectangular scanning in X and Y direction
+  * Less common are vector scans, scans of other axes such as tilt, and multidimensional scans such as tilt or focus series
+  * The information is required to display the data correctly and attach a scale bar to the navigation dimensions.
+  * Error sources: Sample drift, scan noise, stage positioning error, optical aberrations
+* Mapping between detector position and scattering angle
+  * Quantitative collection angles for virtual detectors
+  * Quantitative scattering angle for interpreting diffraction experiments
+  * Error sources: Descan error, charging, optical aberrations
+* Mapping between incident shape of illumination, beam shape in the sample, and position on the detector
+  * Size and shape of bright field disk
+  * Range of scattering angles at the sample
+  * Spot size
+* Mapping between sample position relative to incident beam and position on the detector (less important)
+  * Scale bars for pinhole shadow image of the sample on the detector
+  * Parameters for tomographic interpretation, ptychography and such.
+
+### EELS
+* Mapping between scan position and sample position like in Pixelated STEM
+
 2.2.	DEMAND UNCERTAINTIES
 Which aspects of the project are currently uncertain? Which future events might change the demand and requirements? 
 
