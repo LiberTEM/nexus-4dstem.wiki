@@ -12,7 +12,9 @@ Example: In pixelated STEM, the position on the detector is in a first approxima
 
 To add even more complexity, both the illumination and the projection are impacted by optical aberrations. Drifts at any point in the column can introduce a wide range of effects that may strongly impact the mappings and change over time. Furthermore, it means that the mappings have non-linear terms.
 
-The beams in the instrument are coherent, which means the detector image is an interference pattern of all the beams that map to the same detector position. The imaging characteristics and the beam-sample interactions are a function of beam energy, which means that each beam energy setting needs its own calibration and the energy profile of the beam is part of the mapping function.
+The beams in the instrument are coherent, which means the detector image is an interference pattern of all the beams that map to the same detector position.
+
+The imaging characteristics and the beam-sample interactions are a function of beam energy, which means that each beam energy setting needs its own calibration and the energy profile of the beam is part of the mapping function.
 
 Furthermore, each individual detector has a unique imaging characteristic that maps intensity to numerical output, which has to be accounted for if absolute intensity values are to be derived.
 
@@ -26,7 +28,7 @@ Currently, TEM requires human insight during both data acquisition and data proc
 
 _Please describe how the problem is currently addressed and why these solutions are inadequate and should be improved. Which alternatives exist today? Are similar solutions available commercially? Please specify._
 
-Currently, Cryo EM acquires data with a highly standardized and uniform workflow for sample preparation, instrument calibration, acquisition and processing. Essentially, the main difference between experiments is the type of protein that is being imaged. Here, the MRC format is well-established and successful. The effective instrument model is very simple since the TEM is operated under very uniform conditions for very uniform samples.
+Currently, Cryo EM acquires data with a highly standardized and uniform workflow for sample preparation, instrument calibration, acquisition and processing. Essentially, the only difference between experiments is the type of protein that is being imaged. Here, the MRC format is well-established and successful. The effective instrument model is very simple since the TEM is operated under very uniform conditions for very uniform samples.
 
 For other experiments, in particular in materials science, a tailored solution for sample preparation, imaging and data processing is developed for each experiment. Currently, various software solutions implement their own corrections and the correct parameters have to be determined for each software individually. Here, a standardized way to save parameters and perform corrections and mappings accordingly in an automated fashion is needed. Pixelated STEM in particular allows to re-process a data set with new algorithms to gain new insights.
 
@@ -38,7 +40,7 @@ A standardized, re-usable model or "digital twin" of an instrument that can be e
 
 * The interpretation of the metadata is uniform, reproducible and verifiable against the explicit model. This is a prerequisite for a standardized file format.
 * The model has to be developed and maintained only once, which means that the development effort for each software is reduced.
-* The development can be performed collaboratively independent from vendors or development teams of specific software solutions. This helps to bring more developers and users together.
+* The development can be performed collaboratively by vendors and development teams of several specific software solutions. This helps to bring more developers and users together.
 
 ## Users
 
@@ -79,7 +81,7 @@ Generally, four different modes should be possible:
 * Backwards projection of coordinates
   * Example: Input is detector pixel index, output is a scattering angle
 * Backwards projection of images
-  * Example: Input is a shifted detector image with pillow distortion and binning in one direction, output is a centered image with square mapping between pixel index and physical coordinates.
+  * Example: Input is a shifted detector image with pillow distortion and binning in one direction, output is a centered image with square, linear mapping between pixel index and physical coordinates.
 
 Considerations for specific TEM imaging modes are described in the following sections.
 
@@ -122,6 +124,7 @@ Considerations for specific TEM imaging modes are described in the following sec
 
 * Mapping between detector readout value and intensity.
   * Gain map, dark image, dead pixels, hot pixels.
+* Mapping between detector channels (pixel) and physical coordinates in the detector reference frame
 
 ## Demand uncertainties
 
@@ -163,9 +166,9 @@ The primary implementation should be in Python since that language is suitable f
 
 ## Operating conditions
 
-_Please describe in which environments the new solution will operate. For example inside a server rack, in an explosion-protected environment, in a TEM room, near offices, outdoors, and so on._
+_Please describe in which environments the new solution will operate._
 
-The solution will be embedded in a third-party application as a software library. That means a clear and concise API is the primary way of interaction. It should be very conservative in terms of dependencies and resource use, and it should in no way interfere with the normal ways of operation of an embedding application.
+The solution will be embedded in a third-party application as a software library. That means a clear and concise API is the primary way of interaction. It should be very conservative in terms of dependencies and resource use, and it should in no way interfere with the normal ways of operation of the embedding application.
 
 ## Availability and reliability
 
@@ -179,7 +182,7 @@ For that reason, the implementation should be reviewed and validated. Furthermor
 
 _Please include a description and clearly defined numerical value for all relevant performance criteria of the new solution. Examples would be base pressure, frame rate, sample size, temperature, and so on._
 
-The solution should be suitable for using in high-throughput processing solutions like LiberTEM.
+The solution should be suitable for using in high-throughput processing solutions like LiberTEM that handle double-digit GB/s data streams, potentially up to TB/s in the future.
 
 Any part that touches real data, such as corrections for detector data, should be optimized for efficiency. Preferentially, the system should only calculate mappings and leave the high-throughput part to the embedding application.
 
@@ -187,17 +190,11 @@ Example: For correcting detector data for gain, dead pixels, distortion etc, cal
 
 ## Testing, installation and service
 
-_Please describe any peculiarities that should be considered during testing, installation and servicing, such as complex preparations, dependencies on other projects or shutdown of important equipment. As an example, if installing the solution requires opening a TEM column, it should be mentioned here._
+_Please describe any peculiarities that should be considered during testing, installation and servicing, such as complex preparations, dependencies on other projects or shutdown of important equipment._
 
 Embedding this system in a new application will likely require a significant amount of work and perhaps structural changes to the embedding software. If possible, this project should support such activities and implement improvements of the system to help with integration, if applicable.
 
 Updates and changes of the production release should be very conservative and transparent once the system is initially stabilized and in actual use. This system will be a mission-critical part for the embedding application. Consistency and backwards compatibility will be critical to ensure long-term interpretability of archived data. Changes over time may introduce hard-to-find errors, which means the system should be validated against a broad selection of reference data sets to always produce the same results as before. Users may even implement work-arounds for bugs that they find, even without knowing that the experienced behavior is a bug (Example: "Just multiply the result by pi, then it works, no idea why"). Fixing these bugs will then break the embedding application.
-
-## Transport and storage
-
-_Will the solution be transported for installation or in regular use? Please describe which means of transport would be convenient, such as carrying by hand, in the trunk of a car, by air, by mail, and so on. How should the solution be stored when it is not in use? Are any special requirements expected, such as storage under vacuum?_
-
-The solution should be available for installation through PyPi and Conda for the Python implementation.
 
 ## License
 
@@ -213,18 +210,22 @@ It will be used internationally. Currently, no restrictions are known. Patent is
 
 ## Lifetime and disposal
 
-_What is the expected lifetime of the solution? Are there any important points regarding disposal, such as items that are manufactured and disposed in large quantities, or items that need special disposal (radioactive, biohazard, chemicals, …)?_
+_What is the expected lifetime of the solution?_
 
 The solution should have a very long lifetime since it will be required to interpret archived data in the future. An open source license will help to ensure that. A scheme for sustainability will be critical, for example under the umbrella of open data and open standard initiatives in the area.
 
 ## Safety concerns
 
-_Will dangerous substances, dangerous voltages, ionizing radiation, lasers, biohazards, high pressure, vacuum, high or low temperatures, mechanical forces, sharp objects, environmental damage, leaks and flooding, human risks, IT risks, noise, or other threats be involved? Which negative effects could the new solution have and which risks should be mitigated? What could impair the function of the solution? Please use your imagination and consult with the institute’s safety officers!_
+_Which negative effects could the new solution have and which risks should be mitigated? What could impair the function of the solution? Please use your imagination!_
 
-The main risk of this solution is introducing hard-to-find errors in the data interpretation and/or breaking backwards compatibility.
+The main risk of this solution is introducing hard-to-find errors in the data interpretation.
+
+Breaking backwards compatibility could introduce such errors or make older data hard to use.
+
+Furthermore, changes might break downstream applications in various ways. If it is used in large data repositories and/or by many users, this might cause some resentment.
 
 ## Applicable standards
 
-_Are you aware of any applicable standards or regulations for the solution? Examples would be x-ray safety, electrical safety, machinery directive, SEMI norms, and so on._
+_Are you aware of any applicable standards or regulations for the solution?_
 
 NeXus format, MRC format, other file formats
