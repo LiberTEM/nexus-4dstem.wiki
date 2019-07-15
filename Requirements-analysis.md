@@ -24,14 +24,15 @@ Currently, TEM requires human insight during both data acquisition and data proc
 
 ## Current solutions
 
+_Please describe how the problem is currently addressed and why these solutions are inadequate and should be improved. Which alternatives exist today? Are similar solutions available commercially? Please specify._
+
 Currently, Cryo EM acquires data with a highly standardized and uniform workflow for sample preparation, instrument calibration, acquisition and processing. Essentially, the main difference between experiments is the type of protein that is being imaged. Here, the MRC format is well-established and successful. The effective instrument model is very simple since the TEM is operated under very uniform conditions for very uniform samples.
 
+For other experiments, in particular in materials science, a tailored solution for sample preparation, imaging and data processing is developed for each experiment. Currently, various software solutions implement their own corrections and the correct parameters have to be determined for each software individually. Here, a standardized way to save parameters and perform corrections and mappings accordingly in an automated fashion is needed. Pixelated STEM in particular allows to re-process a data set with new algorithms to gain new insights.
 
-1.2.	CURRENT SOLUTIONS
-Please describe how the problem is currently addressed and why these solutions are inadequate and should be improved. Which alternatives exist today? Are similar solutions available commercially? Please specify.
+## Benefits of new solution
 
-1.3.	BENEFITS OF NEW SOLUTION
-Please describe which benefits a better solution can have. In particular, point out cost and time savings and new scientific results. Which ongoing or planned projects will benefit from a better solution?
+_Please describe which benefits a better solution can have. In particular, point out cost and time savings and new scientific results. Which ongoing or planned projects will benefit from a better solution?_
 
 1.4.	USERS
 Who might be interested in using the new solution inside and outside the institute? Please try to quantify how many units will be needed in the long run and how often they will be used. Who is the target audience?
