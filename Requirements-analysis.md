@@ -40,10 +40,18 @@ A standardized, re-usable model or "digital twin" of an instrument that can be e
 * The model has to be developed and maintained only once, which means that the development effort for each software is reduced.
 * The development can be performed collaboratively independent from vendors or development teams of specific software solutions. This helps to bring more developers and users together.
 
+## Users
 
+_Who might be interested in using the new solution? Please try to quantify how many units will be needed in the long run and how often they will be used. Who is the target audience?_
 
-1.4.	USERS
-Who might be interested in using the new solution inside and outside the institute? Please try to quantify how many units will be needed in the long run and how often they will be used. Who is the target audience?
+The primary users are developers for TEM data acquisition, processing and simulation solutions. They integrate the component into their own solutions to interpret metadata and perform mappings accordingly.
+
+Instrument operators might interact with the model through a suitable interface to understand how various settings influence the mapping or the resulting data.
+
+Between 10 and 20 software solutions could potentially integrate the component. The potential indirect user base is the entire TEM community.
+
+Furthermore, the approach might be applicable in other fields.
+
 2.	REQUIREMENTS
 2.1.	USE SCENARIOS
 Please describe step by step how and by whom the new solution will be used. Clearly describe who is doing what, in particular if different types of users can be expected. Please highlight actions that will be performed very often and distinguish main applications and optional side applications.
