@@ -4,19 +4,23 @@
 
 _Please describe the starting situation and larger context that leads to a demand for this solution. Which problems will this project solve?_
 
+The goal of this project is to allow saving data from TEM experiments in a format that allows subsequent reproducible,  automated processing and interpretation without human intervention, for example for data repositories, automated experiments or data mining.
+
 Data from TEMs and TEM simulations is available in a myriad of different formats. Since TEMs are complex and flexible instruments with many error sources, the data has to be connected to a rather comprehensive set of metadata to be interpretable. The types of metadata that humans understand -- settings like magnification, camera length, rotation, spot size etc -- are different from the parameters that algorithms need -- parameter maps and affine transformations between vector spaces. Furthermore, the complex beam path through a TEM allows many ways to introduce cross-terms to the mappings. 
 
 Example: In pixelated STEM, the position on the detector is in a first approximation a function of the scattering angle. However, the beam has a finite convergence angle, which means the scattering angle and the angle range in the primary beam are convoluted on the detector.  If the focus is not perfectly in the sample plane, the system acts as a pinhole camera and projects a shadow image of the sample on the detector. In this case, a complex combination of the position on the sample, incident beam angle and scattering angle are mapped to detector coordinates. The detector image is a convoluted tomographic view of the sample from different angles and positions, additionally convoluted with scattering. Furthermore, if the descan in a STEM experiment is not 100 % calibrated, which is the usual case, the mapping is a function of scan position.
 
-To add even more complexity, both the illumination and the projection are impacted by optical aberrations that are a function of scan position and time.
-
-Charging at any point in the column can introduce a wide range of effects that change erratically as the charge varies over time.
+To add even more complexity, both the illumination and the projection are impacted by optical aberrations. Drifts at any point in the column can introduce a wide range of effects that may strongly impact the mappings and change over time.
 
 The beams in the instrument are coherent, which means the detector image is an interference pattern of all the beams that map to the same detector position.
 
 Furthermore, each detector has a unique imaging characteristic that maps intensity to numerical output, which has to be accounted for if absolute intensity values are to be derived.
 
-Currently, such effects are corrected ad-hoc as needed 
+Parameters from the instrument are generally input values to the controllers that can be different from the actual values due to drifts or other error source. As an example, the stages are generally by orders of magnitude too unprecise to yield reliable sample coordinates at the instrument resolution.
+
+In consequence, relevant parameters for interpretation have to be determined with calibration measurements that accompany the data and/or have to be determined or corrected in post-processing.
+
+Often, a set of calibration measurements has to be perf
 
 
 
