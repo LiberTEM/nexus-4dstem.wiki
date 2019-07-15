@@ -34,6 +34,14 @@ For other experiments, in particular in materials science, a tailored solution f
 
 _Please describe which benefits a better solution can have. In particular, point out cost and time savings and new scientific results. Which ongoing or planned projects will benefit from a better solution?_
 
+A standardized, re-usable model or "digital twin" of an instrument that can be easily integrated in various software solutions can interpret metadata for the user and perform parameter mappings as required for subsequent processing steps. Having this as a separate, re-usable component brings several advantages:
+
+* The interpretation of the metadata is uniform, reproducible and verifiable against the explicit model. This is a prerequisite for a standardized file format.
+* The model has to be developed and maintained only once, which means that the development effort for each software is reduced.
+* The development can be performed collaboratively independent from vendors or development teams of specific software solutions. This helps to bring more developers and users together.
+
+
+
 1.4.	USERS
 Who might be interested in using the new solution inside and outside the institute? Please try to quantify how many units will be needed in the long run and how often they will be used. Who is the target audience?
 2.	REQUIREMENTS
