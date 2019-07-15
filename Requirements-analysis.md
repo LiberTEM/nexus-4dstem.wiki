@@ -171,9 +171,9 @@ The solution will be embedded in a third-party application as a software library
 
 _Will the solution be mission-critical for something? Which consequences would it have if the solution is not available or doesn’t function correctly? How can it be detected if the solution is not working correctly?_
 
-Errors in the implementation may introduce hard-to-find errors in the data interpretation, with wide-reaching consequences for users, such as corrections or retractions of scientific papers and wasted time of instruments and personnel.
+Errors in the implementation may introduce hard-to-find errors in the data interpretation, with wide-reaching consequences for users, such as corrections or retractions of scientific papers, wasted time of instruments and personnel, and getting into [backwards compatibility issues](#testing-installation-and-service).
 
-For that reason, the implementation should be reviewed and validated. Furthermore, it should be written in clear and simple code. It should include a comprehensive test suite for internal consistency.
+For that reason, the implementation should be reviewed and validated. Furthermore, it should be written in clear and simple code. It should include a comprehensive test suite for consistency and correctness.
 
 ## Performance
 
@@ -183,22 +183,48 @@ The solution should be suitable for using in high-throughput processing solution
 
 Any part that touches real data, such as corrections for detector data, should be optimized for efficiency. Preferentially, the system should only calculate mappings and leave the high-throughput part to the embedding application.
 
-Example: For correcting detector data for gain, dead pixels etc, calculate a sparse matrix that maps input data to output channels with a dot product. Leave applying the dot product to the embedding application.
+Example: For correcting detector data for gain, dead pixels, distortion etc, calculate a sparse matrix that maps input channels to output channels with a dot product. Leave applying the dot product to the embedding application, which might have its own facilities to do that efficiently.
 
-2.7.	TESTING, INSTALLATION AND SERVICE
-Please describe any peculiarities that should be considered during testing, installation and servicing, such as complex preparations, dependencies on other projects or shutdown of important equipment. As an example, if installing the solution requires opening a TEM column, it should be mentioned here.
+## Testing, installation and service
 
-2.8.	TRANSPORT AND STORAGE
-Will the solution be transported for installation or in regular use? Please describe which means of transport would be convenient, such as carrying by hand, in the trunk of a car, by air, by mail, and so on. How should the solution be stored when it is not in use? Are any special requirements expected, such as storage under vacuum?
+_Please describe any peculiarities that should be considered during testing, installation and servicing, such as complex preparations, dependencies on other projects or shutdown of important equipment. As an example, if installing the solution requires opening a TEM column, it should be mentioned here._
 
-2.9.	COUNTRIES
-In which countries will the solution be made, transported or used? Are you aware of any important points, such as export restrictions?
+Embedding this system in a new application will likely require a significant amount of work and perhaps structural changes to the embedding software. If possible, this project should support such activities and implement improvements of the system to help with integration, if applicable.
 
-2.10.	LIFETIME AND DISPOSAL
-What is the expected lifetime of the solution? Are there any important points regarding disposal, such as items that are manufactured and disposed in large quantities, or items that need special disposal (radioactive, biohazard, chemicals, …)?
+Updates and changes of the production release should be very conservative and transparent once the system is initially stabilized and in actual use. This system will be a mission-critical part for the embedding application. Consistency and backwards compatibility will be critical to ensure long-term interpretability of archived data. Changes over time may introduce hard-to-find errors, which means the system should be validated against a broad selection of reference data sets to always produce the same results as before. Users may even implement work-arounds for bugs that they find, even without knowing that the experienced behavior is a bug (Example: "Just multiply the result by pi, then it works, no idea why"). Fixing these bugs will then break the embedding application.
 
-2.11.	SAFETY CONCERNS
-Will dangerous substances, dangerous voltages, ionizing radiation, lasers, biohazards, high pressure, vacuum, high or low temperatures, mechanical forces, sharp objects, environmental damage, leaks and flooding, human risks, IT risks, noise, or other threats be involved? Which negative effects could the new solution have and which risks should be mitigated? What could impair the function of the solution? Please use your imagination and consult with the institute’s safety officers!
+## Transport and storage
 
-2.12.	APPLICABLE STANDARDS
-Are you aware of any applicable standards or regulations for the solution? Examples would be x-ray safety, electrical safety, machinery directive, SEMI norms, and so on.
+_Will the solution be transported for installation or in regular use? Please describe which means of transport would be convenient, such as carrying by hand, in the trunk of a car, by air, by mail, and so on. How should the solution be stored when it is not in use? Are any special requirements expected, such as storage under vacuum?_
+
+The solution should be available for installation through PyPi and Conda for the Python implementation.
+
+## License
+
+This software should be licensed under a weak copyleft license such as MIT or Apache since it will be part of a standardized file format definition and should be usable by closed-source software.
+
+The source code and development process should be open, collaborative and transparent, for example on GitHub.
+
+## Countries
+
+_In which countries will the solution be made, transported or used? Are you aware of any important points, such as export restrictions?_
+
+It will be used internationally. Currently, no restrictions are known. Patent issues should be evaluated and tracked.
+
+## Lifetime and disposal
+
+_What is the expected lifetime of the solution? Are there any important points regarding disposal, such as items that are manufactured and disposed in large quantities, or items that need special disposal (radioactive, biohazard, chemicals, …)?_
+
+The solution should have a very long lifetime since it will be required to interpret archived data in the future. An open source license will help to ensure that. A scheme for sustainability will be critical, for example under the umbrella of open data and open standard initiatives in the area.
+
+## Safety concerns
+
+_Will dangerous substances, dangerous voltages, ionizing radiation, lasers, biohazards, high pressure, vacuum, high or low temperatures, mechanical forces, sharp objects, environmental damage, leaks and flooding, human risks, IT risks, noise, or other threats be involved? Which negative effects could the new solution have and which risks should be mitigated? What could impair the function of the solution? Please use your imagination and consult with the institute’s safety officers!_
+
+The main risk of this solution is introducing hard-to-find errors in the data interpretation and/or breaking backwards compatibility.
+
+## Applicable standards
+
+_Are you aware of any applicable standards or regulations for the solution? Examples would be x-ray safety, electrical safety, machinery directive, SEMI norms, and so on._
+
+NeXus format, MRC format, other file formats
