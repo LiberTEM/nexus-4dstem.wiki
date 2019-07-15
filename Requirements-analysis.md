@@ -72,7 +72,14 @@ The model is initialized with appropriate parameters and helps to calculate/simu
 
 Generally, four different modes should be possible:
 
-* Forward projection
+* Forward projection of coordinates
+  * Example: Input is scan position index, output is position in sample coordinates of each scan position.
+* Forward projection of images
+  * Example: Input is a beam profile, output is a simulated detector image 
+* Backwards projection of coordinates
+  * Example: Input is detector pixel index, output is a scattering angle
+* Backwards projection of images
+  * Example: Input is a shifted detector image with pillow distortion and binning in one direction, output is a centered image with square mapping between pixel index and physical coordinates.
 
 Considerations for specific TEM imaging modes are described in the following sections.
 
