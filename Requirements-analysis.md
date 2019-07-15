@@ -18,9 +18,9 @@ Furthermore, each individual detector has a unique imaging characteristic that m
 
 Parameters from the instrument are generally input values to the controllers that can be different from the actual values due to drifts or other error source. As an example, the stages are generally by orders of magnitude too unprecise to yield reliable sample coordinates at the instrument resolution.
 
-In consequence, relevant parameters for interpretation have to be determined with calibration measurements that accompany the data and/or have to be determined or corrected in post-processing.
+In consequence, relevant parameters for interpretation have to be determined with calibration measurements, have to accompany the data as ancillary files, and/or have to be determined or corrected in post-processing.
 
-Currently, this requires human insight during both data acquisition and data processing, and is tailored to the type of experiment that is to be performed. This prevents widespread use of automated workflows as described in the first paragraph.
+Currently, this requires human insight during both data acquisition and data processing, with the exception of a few specialized and uniform workflows such as Cryo EM or fault analysis for the semiconductor industry. The metadata is tailored to the type of experiment that is to be performed. In many cases it is contextual and/or stored in a way that is not machine-readable. Making _all_ required metadata standardized and machine-readable is a key enabler for widespread use of automated workflows as described in the first paragraph.
 
 1.2.	CURRENT SOLUTIONS
 Please describe how the problem is currently addressed and why these solutions are inadequate and should be improved. Which alternatives exist today? Are similar solutions available commercially? Please specify.
