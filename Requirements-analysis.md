@@ -12,7 +12,7 @@ Example: In pixelated STEM, the position on the detector is in a first approxima
 
 To add even more complexity, both the illumination and the projection are impacted by optical aberrations. Drifts at any point in the column can introduce a wide range of effects that may strongly impact the mappings and change over time. Furthermore, it means that the mappings have non-linear terms.
 
-The beams in the instrument are coherent, which means the detector image is an interference pattern of all the beams that map to the same detector position.
+The beams in the instrument are coherent, which means the detector image is an interference pattern.
 
 The imaging characteristics and the beam-sample interactions are a function of beam energy, which means that each beam energy setting needs its own calibration and the energy profile of the beam is part of the mapping function.
 
