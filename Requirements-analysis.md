@@ -60,7 +60,7 @@ _Please describe step by step how and by whom the new solution will be used. Cle
 
 A user opens a file with TEM data using a software that incorporates the digital twin. The software initializes the model with the metadata and then uses the model to calculate mappings that are relevant for the interpretation of the data. The first decision is linked to the fundamental nature and dimensions of the data, distinguishing the imaging mode (TEM, STEM, holography or other specialized imaging modes) and the type of detector / data (area detector, spectral such as EDX, pixelated detector). Relevant scenarios and mappings are described in the following sections.
 
-### [create an anchor](#Requirements)
+### Pixelated STEM
 
 * Mapping between scan coordinate (navigation dimension) in the data and scan position (and/or orientation) in the sample coordinate system
   * Very common is rectangular scanning in X and Y direction
@@ -80,7 +80,20 @@ A user opens a file with TEM data using a software that incorporates the digital
   * Parameters for tomographic interpretation, ptychography and such.
 
 ### EELS
-* Mapping between scan position and sample position like in Pixelated STEM
+
+* Mapping between scan position and sample position like in [Pixelated STEM](#pixelated-stem).
+* Mapping between energy / energy loss and position on the detector
+* Depending on settings, mapping between sample position and position on the detector.
+
+### TEM imaging
+
+* Mapping between sample position and position on the detector
+* Defocus and aberrations
+
+### Detector-specific
+
+* Mapping between detector readout value and intensity.
+  * Gain map, dark image, dead pixels, hot pixels.
 
 2.2.	DEMAND UNCERTAINTIES
 Which aspects of the project are currently uncertain? Which future events might change the demand and requirements? 
