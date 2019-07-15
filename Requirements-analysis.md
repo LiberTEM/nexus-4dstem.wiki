@@ -58,7 +58,19 @@ Furthermore, the approach might be applicable in other fields.
 
 _Please describe step by step how and by whom the new solution will be used. Clearly describe who is doing what, in particular if different types of users can be expected. Please highlight actions that will be performed very often and distinguish main applications and optional side applications._
 
-A user opens a file with TEM data using a software that incorporates the digital twin. The software initializes the model with the metadata and then uses the model to calculate mappings that are relevant for the interpretation of the data. The first decision is linked to the fundamental nature and dimensions of the data, distinguishing the imaging mode (TEM, STEM, holography or other specialized imaging modes) and the type of detector / data (area detector, spectral such as EDX, pixelated detector). Relevant scenarios and mappings are described in the following sections.
+A user records TEM data. The instrument saves all relevant parameters in an automated and standardized fashion. Possibly, the virtual twin is initialized with the assumed parameters and consistency between the parameters and the result is verified. Possibly, the model helps to generate correction data files already during acquisition, such as tracking sample drift etc.
+
+A user opens a file with TEM data using a software that incorporates the digital twin. The software initializes the model with the metadata and then uses the model to calculate mappings that are relevant for the interpretation of the data and to choose appropriate display modes for the type of data.
+
+The model is initialized with appropriate parameters and helps to calculate/simulate detector images as a function of real-world instrument settings. Possible applications:
+
+* Develop and test special imaging modes. TODO Link to Vincenzo's work!
+* Generate input beam profiles for simulations?
+* Project a simulation result in such a way that it corresponds to a real-world detector image, including a range of possible instrument errors.
+  * Generate input data for training neural networks that covers a wide range of possible instrument conditions from a much smaller "master" simulation result.
+  * Build an instrument simulator for training purposes.
+
+Considerations for specific TEM imaging modes are described in the following sections.
 
 ### Pixelated STEM
 
@@ -85,8 +97,13 @@ A user opens a file with TEM data using a software that incorporates the digital
 * Mapping between energy / energy loss and position on the detector
 * Depending on settings, mapping between sample position and position on the detector.
 
+### EDX
+
+* Mapping between scan position and sample position like in [Pixelated STEM](#pixelated-stem).
+
 ### TEM imaging
 
+* TODO expand with more expertise
 * Mapping between sample position and position on the detector
 * Defocus and aberrations
 
@@ -95,8 +112,25 @@ A user opens a file with TEM data using a software that incorporates the digital
 * Mapping between detector readout value and intensity.
   * Gain map, dark image, dead pixels, hot pixels.
 
-2.2.	DEMAND UNCERTAINTIES
-Which aspects of the project are currently uncertain? Which future events might change the demand and requirements? 
+## Demand uncertainties
+
+_Which aspects of the project are currently uncertain? Which future events might change the demand and requirements?_
+
+Since TEM is a wide field with active development, in particular in the area of data science and automated interpretation, this analysis only covers a subset of all possible applications.
+
+Furthermore, it is not clear at this time what level of accuracy is required. It might be necessary to choose different implementations, depending if a fast linear approximation or a very detailed non-linear mapping is better.
+
+The required level of detail will depend on the application. Simply assigning correct scale bars can work with a very basic model, while developing non-standard imaging modes like in Q-SORT http://www.qsort.eu/ might require a full instrument simulation with all lenses, apertures etc.
+
+The back-end implementation should therefore be separated from the front-end API so that the simulator/mapper can be extended and swapped out without requiring changes in the code that uses the model.
+
+A single data file might come with a range of different metadata sets that were generated independently. These might include:
+
+* Settings as the instrument control software received them -- stage positions, parameters based on instrument calibrations such as magnification etc
+* Actual physical parameters linked to the instrument hardware such as drive currents for coils in free lens control.
+* Correction values from post-processing during acquisition -- drift correction for series imaging etc.
+* Correction values from calibration experiments -- imaging reference samples, vacuum reference, ronchigram, ...
+* Correction values from subsequent processing steps -- fitting a descan error as a linear gradient on the zero order peak position, for example.
 
 2.3.	INTERFACE WITH EXISTING SYSTEMS
 Please describe clearly with which existing or planned systems the new solution will interact.
