@@ -70,6 +70,10 @@ The model is initialized with appropriate parameters and helps to calculate/simu
   * Generate input data for training neural networks that covers a wide range of possible instrument conditions from a much smaller "master" simulation result.
   * Build an instrument simulator for training purposes.
 
+Generally, four different modes should be possible:
+
+* Forward projection
+
 Considerations for specific TEM imaging modes are described in the following sections.
 
 ### Pixelated STEM
@@ -116,13 +120,11 @@ Considerations for specific TEM imaging modes are described in the following sec
 
 _Which aspects of the project are currently uncertain? Which future events might change the demand and requirements?_
 
-Since TEM is a wide field with active development, in particular in the area of data science and automated interpretation, this analysis only covers a subset of all possible applications.
-
-Furthermore, it is not clear at this time what level of accuracy is required. It might be necessary to choose different implementations, depending if a fast linear approximation or a very detailed non-linear mapping is better.
+Since TEM is a wide field with active development, in particular in the area of data science and automated interpretation, this analysis only covers a subset of all current possible applications and will be extended to cover future applications that are not known today.
 
 The required level of detail will depend on the application. Simply assigning correct scale bars can work with a very basic model, while developing non-standard imaging modes like in Q-SORT http://www.qsort.eu/ might require a full instrument simulation with all lenses, apertures etc.
 
-The back-end implementation should therefore be separated from the front-end API so that the simulator/mapper can be extended and swapped out without requiring changes in the code that uses the model.
+It might be necessary to choose different implementations, depending if a fast linear approximation or a very detailed non-linear mapping is better. The back-end implementation should therefore be separated from the front-end API so that the simulator/mapper can be extended and swapped out without requiring changes in the code that uses the model.
 
 A single data file might come with a range of different metadata sets that were generated independently. These might include:
 
@@ -132,15 +134,49 @@ A single data file might come with a range of different metadata sets that were 
 * Correction values from calibration experiments -- imaging reference samples, vacuum reference, ronchigram, ...
 * Correction values from subsequent processing steps -- fitting a descan error as a linear gradient on the zero order peak position, for example.
 
-2.3.	INTERFACE WITH EXISTING SYSTEMS
-Please describe clearly with which existing or planned systems the new solution will interact.
+The system should therefore include provisions to initialize several instances of a model with different parameters and to allow users to choose which models and parameters to use.
 
-2.4.	OPERATING CONDITIONS
-Please describe in which environments the new solution will operate. For example inside a server rack, in an explosion-protected environment, in a TEM room, near offices, outdoors, and so on.
-2.5.	AVAILABILITY AND RELIABILITY
-Will the solution be mission-critical for something? Which consequences would it have if the solution is not available or doesn’t function correctly? How can it be detected if the solution is not working correctly?
-2.6.	PERFORMANCE
-Please include a description and clearly defined numerical value for all relevant performance criteria of the new solution. Examples would be base pressure, frame rate, sample size, temperature, and so on.
+## Interface with existing systems
+
+_Please describe clearly with which existing or planned systems the new solution will interact._
+
+The system should be integrated in a wide range of TEM data processing software. Examples include LiberTEM, Hyperspy, Digital Micrograph, Nion Swift
+
+It should be possible to generate suitable parameter sets for a range of file formats. If possible, embedded metadata from existing file formats should be usable. The core of the system should be independent of a particular encoding for raw data and metadata.
+
+The NeXus standard is a promising candidate for encoding data and metadata for a system like this. NeXus should probably be the preferred reference implementation for an encoding of raw data and metadata.
+
+It should be easy to develop implementations for different programming languages. That means at least the core of the system should not depend on specific language features or software libraries and only use features that can be reasonably expected to be available in most languages and environments, such as linear algebra routines and array programming.
+
+Open question: How to integrate more specific models? Should we define interfaces so that users from new languages just have to develop a suitable wrapper for their environment?
+
+If implementations in different languages exist, they should be verified to be equivalent in an automated fashion as part of a CI pipeline or similar.
+
+The primary implementation should be in Python since that language is suitable for integration in all software solutions listed above (Digital Micrograph in an upcoming release).
+
+## Operating conditions
+
+_Please describe in which environments the new solution will operate. For example inside a server rack, in an explosion-protected environment, in a TEM room, near offices, outdoors, and so on._
+
+The solution will be embedded in a third-party application as a software library. That means a clear and concise API is the primary way of interaction. It should be very conservative in terms of dependencies and resource use, and it should in no way interfere with the normal ways of operation of an embedding application.
+
+## Availability and reliability
+
+_Will the solution be mission-critical for something? Which consequences would it have if the solution is not available or doesn’t function correctly? How can it be detected if the solution is not working correctly?_
+
+Errors in the implementation may introduce hard-to-find errors in the data interpretation, with wide-reaching consequences for users, such as corrections or retractions of scientific papers and wasted time of instruments and personnel.
+
+For that reason, the implementation should be reviewed and validated. Furthermore, it should be written in clear and simple code. It should include a comprehensive test suite for internal consistency.
+
+## Performance
+
+_Please include a description and clearly defined numerical value for all relevant performance criteria of the new solution. Examples would be base pressure, frame rate, sample size, temperature, and so on._
+
+The solution should be suitable for using in high-throughput processing solutions like LiberTEM.
+
+Any part that touches real data, such as corrections for detector data, should be optimized for efficiency. Preferentially, the system should only calculate mappings and leave the high-throughput part to the embedding application.
+
+Example: For correcting detector data for gain, dead pixels etc, calculate a sparse matrix that maps input data to output channels with a dot product. Leave applying the dot product to the embedding application.
 
 2.7.	TESTING, INSTALLATION AND SERVICE
 Please describe any peculiarities that should be considered during testing, installation and servicing, such as complex preparations, dependencies on other projects or shutdown of important equipment. As an example, if installing the solution requires opening a TEM column, it should be mentioned here.
