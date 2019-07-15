@@ -6,23 +6,21 @@ _Please describe the starting situation and larger context that leads to a deman
 
 The goal of this project is to allow saving data from TEM experiments in a format that allows subsequent reproducible,  automated processing and interpretation without human intervention, for example for data repositories, automated experiments or data mining.
 
-Data from TEMs and TEM simulations is available in a myriad of different formats. Since TEMs are complex and flexible instruments with many error sources, the data has to be connected to a rather comprehensive set of metadata to be interpretable. The types of metadata that humans understand -- settings like magnification, camera length, rotation, spot size etc -- are different from the parameters that algorithms need -- parameter maps and affine transformations between vector spaces. Furthermore, the complex beam path through a TEM allows many ways to introduce cross-terms to the mappings. 
+Since TEMs are complex and flexible instruments with many error sources, data from TEM experiments has to be connected to a rather comprehensive set of metadata to be interpretable. The types of metadata that humans understand -- settings like magnification, camera length, rotation, spot size etc -- are different from the parameters that algorithms need -- parameter maps and affine transformations between vector spaces. Furthermore, the complex beam path through a TEM allows many ways to introduce cross-terms to the mappings. 
 
-Example: In pixelated STEM, the position on the detector is in a first approximation a function of the scattering angle. However, the beam has a finite convergence angle, which means the scattering angle and the angle range in the primary beam are convoluted on the detector.  If the focus is not perfectly in the sample plane, the system acts as a pinhole camera and projects a shadow image of the sample on the detector. In this case, a complex combination of the position on the sample, incident beam angle and scattering angle are mapped to detector coordinates. The detector image is a convoluted tomographic view of the sample from different angles and positions, additionally convoluted with scattering. Furthermore, if the descan in a STEM experiment is not 100 % calibrated, which is the usual case, the mapping is a function of scan position.
+Example: In pixelated STEM, the position on the detector is in a first approximation a function of the scattering angle. However, the beam has a finite convergence angle, which means the scattering angle and the angle range in the primary beam are convoluted on the detector.  If the focus is not perfectly in the sample plane, the system acts as a pinhole camera and projects a shadow image of the sample on the detector. In this case, a complex combination of the position on the sample, incident beam angle and scattering angle are mapped to detector coordinates. That means the detector image is a convoluted tomographic view of the sample from different angles and positions, additionally convoluted with scattering. Furthermore, if the descan in a STEM experiment is not 100 % calibrated, which is the usual case, this mapping is a function of scan position.
 
-To add even more complexity, both the illumination and the projection are impacted by optical aberrations. Drifts at any point in the column can introduce a wide range of effects that may strongly impact the mappings and change over time.
+To add even more complexity, both the illumination and the projection are impacted by optical aberrations. Drifts at any point in the column can introduce a wide range of effects that may strongly impact the mappings and change over time. Furthermore, it means that the mappings have non-linear terms.
 
-The beams in the instrument are coherent, which means the detector image is an interference pattern of all the beams that map to the same detector position.
+The beams in the instrument are coherent, which means the detector image is an interference pattern of all the beams that map to the same detector position. The imaging characteristics and the beam-sample interactions are a function of beam energy, which means that each beam energy setting needs its own calibration and the energy profile of the beam is part of the mapping function.
 
-Furthermore, each detector has a unique imaging characteristic that maps intensity to numerical output, which has to be accounted for if absolute intensity values are to be derived.
+Furthermore, each individual detector has a unique imaging characteristic that maps intensity to numerical output, which has to be accounted for if absolute intensity values are to be derived.
 
 Parameters from the instrument are generally input values to the controllers that can be different from the actual values due to drifts or other error source. As an example, the stages are generally by orders of magnitude too unprecise to yield reliable sample coordinates at the instrument resolution.
 
 In consequence, relevant parameters for interpretation have to be determined with calibration measurements that accompany the data and/or have to be determined or corrected in post-processing.
 
-Often, a set of calibration measurements has to be perf
-
-
+Currently, this requires human insight during both data acquisition and data processing, and is tailored to the type of experiment that is to be performed. This prevents widespread use of automated workflows as described in the first paragraph.
 
 1.2.	CURRENT SOLUTIONS
 Please describe how the problem is currently addressed and why these solutions are inadequate and should be improved. Which alternatives exist today? Are similar solutions available commercially? Please specify.
