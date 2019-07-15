@@ -1,0 +1,63 @@
+# Demand
+
+## Problem description and context
+
+_Please describe the starting situation and larger context that leads to a demand for this solution. Which problems will this project solve?_
+
+Data from TEMs and TEM simulations is available in a myriad of different formats. Since TEMs are complex and flexible instruments with many error sources, the data has to be connected to a rather comprehensive set of metadata to be interpretable. The types of metadata that humans understand -- settings like magnification, camera length, rotation, spot size etc -- are different from the parameters that algorithms need -- parameter maps and affine transformations between vector spaces. Furthermore, the complex beam path through a TEM allows many ways to introduce cross-terms to the mappings. 
+
+Example: In pixelated STEM, the position on the detector is in a first approximation a function of the scattering angle. However, the beam has a finite convergence angle, which means the scattering angle and the angle range in the primary beam are convoluted on the detector.  If the focus is not perfectly in the sample plane, the system acts as a pinhole camera and projects a shadow image of the sample on the detector. In this case, a complex combination of the position on the sample, incident beam angle and scattering angle are mapped to detector coordinates. The detector image is a convoluted tomographic view of the sample from different angles and positions, additionally convoluted with scattering. Furthermore, if the descan in a STEM experiment is not 100 % calibrated, which is the usual case, the mapping is a function of scan position.
+
+To add even more complexity, both the illumination and the projection are impacted by optical aberrations that are a function of scan position and time.
+
+Charging at any point in the column can introduce a wide range of effects that change erratically as the charge varies over time.
+
+The beams in the instrument are coherent, which means the detector image is an interference pattern of all the beams that map to the same detector position.
+
+Furthermore, each detector has a unique imaging characteristic that maps intensity to numerical output, which has to be accounted for if absolute intensity values are to be derived.
+
+Currently, such effects are corrected ad-hoc as needed 
+
+
+
+1.2.	CURRENT SOLUTIONS
+Please describe how the problem is currently addressed and why these solutions are inadequate and should be improved. Which alternatives exist today? Are similar solutions available commercially? Please specify.
+
+1.3.	BENEFITS OF NEW SOLUTION
+Please describe which benefits a better solution can have. In particular, point out cost and time savings and new scientific results. Which ongoing or planned projects will benefit from a better solution?
+
+1.4.	USERS
+Who might be interested in using the new solution inside and outside the institute? Please try to quantify how many units will be needed in the long run and how often they will be used. Who is the target audience?
+2.	REQUIREMENTS
+2.1.	USE SCENARIOS
+Please describe step by step how and by whom the new solution will be used. Clearly describe who is doing what, in particular if different types of users can be expected. Please highlight actions that will be performed very often and distinguish main applications and optional side applications.
+2.2.	DEMAND UNCERTAINTIES
+Which aspects of the project are currently uncertain? Which future events might change the demand and requirements? 
+
+2.3.	INTERFACE WITH EXISTING SYSTEMS
+Please describe clearly with which existing or planned systems the new solution will interact.
+
+2.4.	OPERATING CONDITIONS
+Please describe in which environments the new solution will operate. For example inside a server rack, in an explosion-protected environment, in a TEM room, near offices, outdoors, and so on.
+2.5.	AVAILABILITY AND RELIABILITY
+Will the solution be mission-critical for something? Which consequences would it have if the solution is not available or doesn’t function correctly? How can it be detected if the solution is not working correctly?
+2.6.	PERFORMANCE
+Please include a description and clearly defined numerical value for all relevant performance criteria of the new solution. Examples would be base pressure, frame rate, sample size, temperature, and so on.
+
+2.7.	TESTING, INSTALLATION AND SERVICE
+Please describe any peculiarities that should be considered during testing, installation and servicing, such as complex preparations, dependencies on other projects or shutdown of important equipment. As an example, if installing the solution requires opening a TEM column, it should be mentioned here.
+
+2.8.	TRANSPORT AND STORAGE
+Will the solution be transported for installation or in regular use? Please describe which means of transport would be convenient, such as carrying by hand, in the trunk of a car, by air, by mail, and so on. How should the solution be stored when it is not in use? Are any special requirements expected, such as storage under vacuum?
+
+2.9.	COUNTRIES
+In which countries will the solution be made, transported or used? Are you aware of any important points, such as export restrictions?
+
+2.10.	LIFETIME AND DISPOSAL
+What is the expected lifetime of the solution? Are there any important points regarding disposal, such as items that are manufactured and disposed in large quantities, or items that need special disposal (radioactive, biohazard, chemicals, …)?
+
+2.11.	SAFETY CONCERNS
+Will dangerous substances, dangerous voltages, ionizing radiation, lasers, biohazards, high pressure, vacuum, high or low temperatures, mechanical forces, sharp objects, environmental damage, leaks and flooding, human risks, IT risks, noise, or other threats be involved? Which negative effects could the new solution have and which risks should be mitigated? What could impair the function of the solution? Please use your imagination and consult with the institute’s safety officers!
+
+2.12.	APPLICABLE STANDARDS
+Are you aware of any applicable standards or regulations for the solution? Examples would be x-ray safety, electrical safety, machinery directive, SEMI norms, and so on.
