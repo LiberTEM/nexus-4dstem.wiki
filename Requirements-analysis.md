@@ -196,6 +196,16 @@ Embedding this system in a new application will likely require a significant amo
 
 Updates and changes of the production release should be very conservative and transparent once the system is initially stabilized and in actual use. This system will be a mission-critical part for the embedding application. Consistency and backwards compatibility will be critical to ensure long-term interpretability of archived data. Changes over time may introduce hard-to-find errors, which means the system should be validated against a broad selection of reference data sets to always produce the same results as before. Users may even implement work-arounds for bugs that they find, even without knowing that the experienced behavior is a bug (Example: "Just multiply the result by pi, then it works, no idea why"). Fixing these bugs will then break the embedding application.
 
+At the same time, it should be possible to introduce new features with a suitable process within reasonable time frames.
+
+"Open for extension, closed for modification"?
+
+Probably one should wait for quite some time until a release can be tagged as "ready for production and long-term archival" with an extended beta period.
+
+How to handle a situation when different software packages happen to have a different understanding of parameters or introduce errors that lead to incompatibilities? To the very least, the name and version of the creating software and the version of the standard should always be documented.
+
+Probably it will be advantageous for long-term stability and coherence of the standard to be strict and conservative about what input data is accepted and refuse to create or open invalid data. To the very least that should generate strong warnings.
+
 ## License
 
 This software should be licensed under a weak copyleft license such as MIT or Apache since it will be part of a standardized file format definition and should be usable by closed-source software.
