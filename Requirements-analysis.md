@@ -164,6 +164,8 @@ If implementations in different languages exist, they should be verified to be e
 
 The primary implementation should be in Python since that language is suitable for integration in all software solutions listed above (Digital Micrograph in an upcoming release).
 
+Discussion with @sk1p: How to make sure that it can be integrated in solutions that don't support Python? Perhaps it would make sense to do prototyping in Python and then port the whole thing to C with a Python interface when the system starts to converge towards a first real release?
+
 ## Operating conditions
 
 _Please describe in which environments the new solution will operate._
